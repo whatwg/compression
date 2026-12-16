@@ -100,7 +100,7 @@ The <dfn constructor for=CompressionStream lt="CompressionStream(format)"><code>
 </div>
 
 <div algorithm>
-The <dfn>compress and enqueue a chunk</dfn> algorithm, given a {{CompressionStream}} object |cs| and a |chunk|, runs these steps:
+The <dfn>compress and enqueue a chunk</dfn> algorithm, given |cs| (a {{CompressionStream}} object) and |chunk|, runs these steps:
     1. If |chunk| is not a {{BufferSource}} type, then throw a {{TypeError}}.
     1. Let |buffer| be the result of compressing |chunk| with |cs|'s <a for=CompressionStream>format</a> and <a for=CompressionStream>context</a>.
     1. If |buffer| is empty, return.
@@ -109,7 +109,7 @@ The <dfn>compress and enqueue a chunk</dfn> algorithm, given a {{CompressionStre
 </div>
 
 <div algorithm>
-The <dfn>compress flush and enqueue</dfn> algorithm, which handles the end of data from the input {{ReadableStream}} object, given a {{CompressionStream}} object |cs|, runs these steps:
+The <dfn>compress flush and enqueue</dfn> algorithm, which handles the end of data from the input {{ReadableStream}} object, given |cs| (a {{CompressionStream}} object), runs these steps:
     1. Let |buffer| be the result of compressing an empty input with |cs|'s <a for=CompressionStream>format</a> and <a for=CompressionStream>context</a>, with the finish flag.
     1. If |buffer| is empty, return.
     1. Let |arrays| be the result of splitting |buffer| into one or more non-empty pieces and converting them into {{Uint8Array}}s.
@@ -140,7 +140,7 @@ The <dfn constructor for=DecompressionStream lt="DecompressionStream(format)"><c
 </div>
 
 <div algorithm>
-The <dfn>decompress and enqueue a chunk</dfn> algorithm, given a {{DecompressionStream}} object |ds| and a |chunk|, runs these steps:
+The <dfn>decompress and enqueue a chunk</dfn> algorithm, given |ds| (a {{DecompressionStream}} object) and |chunk|, runs these steps:
     1. If |chunk| is not a {{BufferSource}} type, then throw a {{TypeError}}.
     1. Let |buffer| be the result of decompressing |chunk| with |ds|'s <a for=DecompressionStream>format</a> and <a for=DecompressionStream>context</a>. If this results in an error, then throw a {{TypeError}}.
     1. If |buffer| is empty, return.
@@ -150,7 +150,7 @@ The <dfn>decompress and enqueue a chunk</dfn> algorithm, given a {{Decompression
 </div>
 
 <div algorithm>
-The <dfn>decompress flush and enqueue</dfn> algorithm, which handles the end of data from the input {{ReadableStream}} object, given a {{DecompressionStream}} object |ds|, runs these steps:
+The <dfn>decompress flush and enqueue</dfn> algorithm, which handles the end of data from the input {{ReadableStream}} object, given |ds| (a {{DecompressionStream}} object), runs these steps:
     1. Let |buffer| be the result of decompressing an empty input with |ds|'s <a for=DecompressionStream>format</a> and <a for=DecompressionStream>context</a>, with the finish flag.
     1. If |buffer| is not empty:
        1. Let |arrays| be the result of splitting |buffer| into one or more non-empty pieces and converting them into {{Uint8Array}}s.

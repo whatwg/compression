@@ -2,7 +2,6 @@
 Group: WHATWG
 H1: Compression
 Shortname: compression
-Text Macro: TWITTER compressionapi
 Text Macro: LATESTRD 2026-04
 Abstract: This document defines a set of JavaScript APIs to compress and decompress streams of binary data.
 Translation: zh-Hans https://htmlspecs.com/compression/

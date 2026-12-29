@@ -188,9 +188,9 @@ async function compressArrayBuffer(input) {
 
   const output = [];
   let totalSize = 0;
-  for (const chunk of cs.readable) {
-    output.push(value);
-    totalSize += value.byteLength;
+  for await (const chunk of cs.readable) {
+    output.push(chunk);
+    totalSize += chunk.byteLength;
   }
 
   const concatenated = new Uint8Array(totalSize);
